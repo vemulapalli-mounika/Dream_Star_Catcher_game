@@ -1,0 +1,103 @@
+body{
+margin:0;
+font-family: Arial, Helvetica, sans-serif;
+background: linear-gradient(to bottom,#020617,#0f172a,#1e3a8a);
+overflow:hidden;
+color:white;
+}
+#startBtn{
+padding:10px 20px;
+font-size:18px;
+margin-top:10px;
+border:none;
+border-radius:20px;
+background:#ffd166;
+cursor:pointer;
+}
+
+#gameOverText{
+display:none;
+color:red;
+font-size:40px;
+margin-top:20px;
+}
+
+.game-over .star{
+display:none;
+}
+
+.game-container{
+text-align:center;
+}
+
+.game-header{
+padding:15px;
+}
+
+.score-board{
+font-size:22px;
+font-weight:bold;
+margin-top:5px;
+}
+
+/* Game Area */
+
+#gameArea{
+    position:relative;
+    height:90vh;
+    width:100%;
+    overflow:hidden;
+    user-select:none;
+}
+/* Catcher */
+
+#catcher{
+    position:absolute;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:100px;
+    height:60px;
+
+    background: radial-gradient(circle,#fff8dc,#ffd166);
+    border-radius:50% 50% 40% 40%;
+    box-shadow:0 0 20px rgba(255,255,255,0.5);
+
+    transition:0.1s linear;
+
+    pointer-events:auto;
+    z-index:10;
+}
+/* Star */
+.star{
+    position:absolute;
+    font-size:26px;
+    pointer-events:none;
+    animation: fall 5s linear forwards;
+    will-change: transform;
+}
+
+/* Falling Animation */
+
+@keyframes fall{
+from{
+transform:translateY(-60px) rotate(0deg);
+opacity:1;
+}
+
+to{
+    transform:translateY(95vh) rotate(360deg);
+    opacity:0.2;
+}
+
+}
+
+/* Mobile Responsive */
+
+@media(max-width:600px){
+#catcher{
+width:80px;
+height:50px;
+}
+}
